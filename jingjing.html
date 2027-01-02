@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head><meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; img-src data:; worker-src 'none'; script-src 'sha256-skUGhzWtOIa1KPYEwqUO7kIsHAxk9zbiIQ4iaFwIHAI='; style-src 'sha256-d05hbI9KjvmT/w48nIib6ziLSK89Z/ejj7SFtcA8JP0='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; img-src data:; worker-src 'none'; script-src 'sha256-Znc4qt9u1gjcqA4qQMULJ3mZmk11FzjV7ePIqE6Z8rA='; style-src 'sha256-HCJhG2xgo+kGUf7Im7axMBce/wn6aGh33dCd2VkhJcc='">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="少点一下出品的井井表格助手，支持跨文件查找、合并、拆分与比较。浏览器本机处理，无需安装。">
@@ -221,28 +221,32 @@ main:has(#intentTitle) .trialInfo button{color:#315ed1}
 .quickTry{margin-top:22px;font-size:15px}
 .quickTry a,.pitch .trialInfo button{color:#92f8d4;text-decoration:underline;text-underline-offset:4px}
 .pitch .trialInfo button:hover,.quickTry a:hover{color:white}
-#trialFeedback{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(440px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:24px;border:0;border-radius:20px;color:#142f2c;background:white;font:15px/1.5 "Microsoft YaHei UI",sans-serif;text-align:left}
-#trialFeedback::backdrop{background:#041b1799}
-#trialFeedback .trialHeading{display:flex;align-items:center;justify-content:space-between}
-#trialFeedback h2{font-size:21px;margin:0}
-#trialFeedback p{padding:0;margin:8px 0;color:#495f5e;font-size:14px;line-height:1.55;text-wrap:initial}
+#trialFeedback,#handoff{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(440px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:24px;border:0;border-radius:20px;color:#142f2c;background:white;font:15px/1.5 "Microsoft YaHei UI",sans-serif;text-align:left}
+#trialFeedback::backdrop,#handoff::backdrop{background:#041b1799}
+#trialFeedback .trialHeading,#handoff .trialHeading{display:flex;align-items:center;justify-content:space-between}
+#trialFeedback h2,#handoff h2{font-size:21px;margin:0}
+#trialFeedback p,#handoff p{padding:0;margin:8px 0;color:#495f5e;font-size:14px;line-height:1.55;text-wrap:initial}
 #trialNote{display:block;margin-top:12px;text-align:center;color:#006c57;text-decoration:underline;text-underline-offset:3px}
 #trialNote[hidden]{display:none}
 #trialFeedback label{display:block;font-weight:600;margin-top:12px}
-#trialFeedback select,#trialFeedback textarea{box-sizing:border-box;display:block;width:100%;max-width:none;margin-top:5px;padding:9px;border:1px solid #b7ccc5;border-radius:8px;background:white;color:inherit;font:inherit;font-weight:400}
+#trialFeedback select,#trialFeedback textarea,#handoff input{box-sizing:border-box;display:block;width:100%;max-width:none;margin-top:5px;padding:9px;border:1px solid #b7ccc5;border-radius:8px;background:white;color:inherit;font:inherit;font-weight:400}
 #trialFeedback textarea{resize:none;background:#f4f8f7;margin-top:12px}
-#trialFeedback button{margin:0;border:none;cursor:pointer;font-weight:600}
-#trialFeedback #trialClose{font:24px/36px Arial;width:36px;padding:0;border-radius:50%;background:#edf4f1;color:#142f2c}
-#trialFeedback #trialCopy{width:100%;color:white;background:#006c57;border-radius:10px;padding:11px}
+#trialFeedback button,#handoff button{margin:0;border:none;cursor:pointer;font-weight:600}
+#trialFeedback #trialClose,#handoff #handoffClose{font:24px/36px Arial;width:36px;padding:0;border-radius:50%;background:#edf4f1;color:#142f2c}
+#trialFeedback #trialCopy,#handoff #handoffCopy{margin-top:12px;width:100%;color:white;background:#006c57;border-radius:10px;padding:11px}
 #trialFeedback #trialCopy:disabled{opacity:.5;cursor:default}
-#trialFeedback #trialState:empty{display:none}
-body:has(#trialFeedback[open]){overflow:hidden}
+#trialFeedback #trialState:empty,#handoff #handoffState:empty{display:none}
+body:has(:is(#trialFeedback,#handoff)[open]){overflow:hidden}
 @media(max-width:700px) and (orientation:portrait){
   .pitch .trialInfo,.quickTry{justify-content:center;gap:4px 10px;font-size:13px}
   .quickTry{margin-top:14px}
   .art{width:min(94%,40svh)}
 }
-@media(max-width:520px){#trialFeedback{padding:16px}#trialFeedback label{margin-top:8px}}</style>
+@media(max-width:520px){#trialFeedback,#handoff{padding:16px}#trialFeedback label{margin-top:8px}}
+.trialInfo [hidden],.trialInfo[hidden]{display:none}
+.trialInfo button{min-height:32px}
+.hero .trialInfo{margin:8px 0 0;justify-content:center}
+.hero .trialInfo button{color:#92f8d4}</style>
 </head>
 <body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -273,6 +277,7 @@ body:has(#trialFeedback[open]){overflow:hidden}
 <p>一次选多份 WPS 或 Excel 表，按姓名、工号查明细。<br>每笔都能找到原文件和行号。</p>
 <div class="actions"><button class="primary big" data-mode="lookup">选择表格 <svg width="22" height="22"><use href="#go"/></svg></button>
 <button class="trust" data-info="privacy"><svg width="22" height="22"><use href="#lock"/></svg>文件只在本机处理</button></div><p class="formats">可多选或拖入 .xlsx、.csv 文件，每份最多 8 MB</p>
+<div class="trialInfo heroTrial" hidden><button data-handoff hidden>发到电脑打开</button></div>
 </div>
 <section class="example" aria-label="工资示例">
 <div class="row space"><b>五年工资示例</b><div id="people" aria-label="切换员工"></div></div>
@@ -286,7 +291,7 @@ body:has(#trialFeedback[open]){overflow:hidden}
 <main class="wrap" id="studio" hidden>
 
 <div id="tabs"></div>
-<div class="trialInfo">试用期，价格未定 · 原件不变 <button data-feedback>试用反馈</button></div>
+<div class="trialInfo">试用期，价格未定 · 原件不变 <button data-feedback>试用反馈</button><button data-handoff hidden>发到电脑打开</button></div>
 <section id="drop" class="panel">
 <h1 id="title"></h1><p id="guide"></p>
 <button id="pick" class="primary big">选择表格</button>
@@ -322,7 +327,7 @@ body:has(#trialFeedback[open]){overflow:hidden}
 </dialog>
 <dialog id="trialFeedback" aria-labelledby="trialTitle">
   <div class="trialHeading"><h2 id="trialTitle">这次试用怎么样？</h2><button id="trialClose" aria-label="关闭反馈">×</button></div>
-  <p>只生成一段留言，不会自动发送。请勿公开真实姓名、金额、文件或联系方式。</p>
+  <p>选几项，复制后发给介绍你来的人就行。网页不会自动发送。</p>
   <label>想做什么？<select id="trialTask">
     <option value="home">了解少点一下</option>
     <option value="lookup">井井 · 跨表查找</option><option value="merge">井井 · 合并明细</option>
@@ -339,11 +344,18 @@ body:has(#trialFeedback[open]){overflow:hidden}
     <option>还不确定</option><option>会用</option><option>不会用</option>
   </select></label>
   <label class="trialAsk"><input type="checkbox" id="trialPrice"> 我想了解价格</label>
-  <textarea id="trialText" rows="3" readonly aria-label="留言预览" placeholder="选择使用情况后，在这里预览留言"></textarea>
-  <p>复制后，回到小红书「少点一下」（小红书号 3855588246）的相关笔记下粘贴留言。</p>
-  <button id="trialCopy" disabled>复制留言</button>
+  <textarea id="trialText" rows="5" readonly aria-label="反馈预览" placeholder="选择使用情况后，在这里预览反馈"></textarea>
+  <button id="trialCopy" disabled>复制反馈</button>
   <p id="trialState" role="status"></p>
+  <p>粘贴后可以再补一句卡在哪里。截图前先遮住真实姓名和金额。</p>
   <a id="trialNote" target="_blank" rel="noopener noreferrer" hidden>打开小红书笔记留言 ↗</a>
+</dialog>
+<dialog id="handoff" aria-labelledby="handoffTitle">
+  <div class="trialHeading"><h2 id="handoffTitle">到电脑上接着用</h2><button id="handoffClose" aria-label="关闭">×</button></div>
+  <p>表格和文档在电脑上更好处理。复制网址，发给微信里的「文件传输助手」，再到电脑上用 Edge 或 Chrome 打开。</p>
+  <input id="handoffUrl" readonly aria-label="当前网址">
+  <button id="handoffCopy">复制网址</button>
+  <p id="handoffState" role="status"></p>
 </dialog>
 <!-- MIT License
 
@@ -1386,7 +1398,7 @@ function showHit(index){
     const link=get('Note');
     link.hidden=!stage.value;
     link.href='https://www.xiaohongshu.com/explore/'+(qi?'6b291b97000000001201ca59':'6b30fe11000000000b03b45d');
-    link.textContent='到小红书「'+(qi?'齐齐':'井井')+'」笔记留言 ↗';
+    link.textContent='从小红书来的？到「'+(qi?'齐齐':'井井')+'」笔记下留言 ↗';
   }
   function reset(){
     revision++;
@@ -1397,7 +1409,7 @@ function showHit(index){
   function refresh(){
     revision++;state.textContent='';copy.disabled=!stage.value;
     note();
-    draft.value=stage.value?task.selectedOptions[0].text+'。'+stage.value+'。下个月是否继续用？'+again.value+'。'+(price.checked?'想了解价格。':''):'';
+    draft.value=stage.value?['【少点一下试用反馈】','试了：'+task.selectedOptions[0].text,'情况：'+stage.value,'下个月还用吗：'+again.value,...(price.checked?['想了解价格']:[])].join('\n'):'';
   }
   for(const field of [task,stage,again,price])field.addEventListener('change',refresh);
   for(const trigger of document.querySelectorAll('[data-feedback]')){
@@ -1420,11 +1432,30 @@ function showHit(index){
     if(!draft.value)return;
     try{
       await navigator.clipboard.writeText(draft.value);
-      if(current===revision)state.textContent='已复制，还未发送。请到小红书粘贴留言。';
+      if(current===revision)state.textContent='已复制，还没有发送。去微信粘贴给介绍你来的人吧。';
     }catch{
       if(current!==revision)return;
       draft.focus();draft.select();
-      state.textContent='请按 Ctrl+C 或长按复制，再到小红书留言。';
+      state.textContent='没能自动复制。请按 Ctrl+C，或长按上面的文字复制。';
+    }
+  };
+  // Phones rarely hold the real workbook. Offer the page address only, without query or hash.
+  const handoff=document.getElementById('handoff'),url=document.getElementById('handoffUrl'),sent=document.getElementById('handoffState');
+  if(/^https?:$/.test(location.protocol)&&matchMedia('(hover:none) and (pointer:coarse)').matches){
+    for(const b of document.querySelectorAll('[data-handoff]')){
+      b.hidden=false;
+      if(b.parentElement.hidden)b.parentElement.hidden=false;
+      b.onclick=()=>{url.value=location.origin+location.pathname;sent.textContent='';handoff.showModal();handoff.scrollTop=0};
+    }
+  }
+  document.getElementById('handoffClose').onclick=()=>handoff.close();
+  document.getElementById('handoffCopy').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(url.value);
+      sent.textContent='网址已复制。去微信发给文件传输助手吧。';
+    }catch{
+      url.focus();url.select();
+      sent.textContent='没能自动复制。请长按上面的网址复制。';
     }
   };
 })();</script></body></html>
